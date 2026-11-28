@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.coverage
+htmlcov/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+task2/results*/
+task2/local_smoke/

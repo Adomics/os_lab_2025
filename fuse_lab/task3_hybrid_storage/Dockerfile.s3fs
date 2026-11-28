@@ -1,0 +1,8 @@
+FROM ubuntu:22.04
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC apt-get install -y --no-install-recommends s3fs fuse curl python3 python3-boto3 ca-certificates && rm -rf /var/lib/apt/lists/*
+WORKDIR /opt/hybrid
+COPY app /opt/hybrid/app
+COPY scripts/s3fs-entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh && mkdir -p /mnt/s3
+ENV PYTHONUNBUFFERED=1
+ENTRYPOINT ["/entrypoint.sh"]
